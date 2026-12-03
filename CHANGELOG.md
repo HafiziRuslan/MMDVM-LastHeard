@@ -2,10 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta11] - (2026-11-28T23:35:39+08:00)
+## [beta11] - (2026-12-04T00:56:52+08:00)
 
-- 5 commit(s) contributed to the release.
-- 26 day(s) passed between releases.
+- 6 commit(s) contributed to the release.
+- 31 day(s) passed between releases.
 
 ### 🚀 Features in beta11
 
@@ -22,6 +22,7 @@ All notable changes to this project will be documented in this file.
 
 ### ⚙️ Miscellaneous Tasks in beta11
 
+- [27b027c](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/27b027cc2fc5d3556534d29ac478fe0cc57b62d8) chore(sbom): update software bill of materials *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-04T00:56:52+08:00*
 - [58e0cd8](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/58e0cd894a4a61e10774c620a827552d598aa7fe) build(project): bump version to 0.1b11 and update dependencies *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-12T02:59:37+08:00*
 
 ---
@@ -697,4 +698,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-11-28T23:36:55.490150956+08:00
+generated using git-cliff at 2026-12-04T00:58:36.911415818+08:00
