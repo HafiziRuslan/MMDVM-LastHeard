@@ -2,15 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta11] - (2026-12-04T01:16:20+08:00)
+## [beta11] - (2026-12-08T19:14:17+08:00)
 
-- 10 commit(s) contributed to the release.
-- 31 day(s) passed between releases.
+- 11 commit(s) contributed to the release.
+- 36 day(s) passed between releases.
 
 ### 🚀 Features in beta11
 
 - [4c6586b](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/4c6586b42038406f8d083c5c99f44ccea321eaba) feat(deps): update certifi and humanize *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-25T21:51:53+08:00*
 - [ff6d803](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/ff6d8035f038821029aa95e8cafa3bca598dea79) feat(radioid): add RadioID.net API token support *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-12T04:07:54+08:00*
+
+### 💼 Other in beta11
+
+- [f7e0b37](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/f7e0b3764728e83b88240fd632136bd83eac6662) Modify script execution instructions in README *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-08T19:14:17+08:00*
 
 ### 📚 Documentation in beta11
 
@@ -701,4 +705,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-12-04T01:17:37.912649367+08:00
+generated using git-cliff at 2026-12-08T19:15:09.687447910+08:00
