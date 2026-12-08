@@ -96,7 +96,6 @@ sudo apt update && sudo apt install uv
 Run the main script with root privileges. This script automatically manages system dependencies, installs `uv`, sets up the virtual environment, and handles updates.
 
 ```bash
-sudo chmod +x main.sh
 sudo ./main.sh
 ```
 
