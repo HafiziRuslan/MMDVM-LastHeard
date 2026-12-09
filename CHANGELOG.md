@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta12] - (2026-12-10T04:08:45+08:00)
+## [beta12] - (2026-12-10T07:02:49+08:00)
 
-- 16 commit(s) contributed to the release.
+- 18 commit(s) contributed to the release.
 - 37 day(s) passed between releases.
 
 ### 🚀 Features in beta12
@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🐛 Bug Fixes in beta12
 
+- [668c8ac](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/668c8ac76398d09ed441e9d4605ff97892c53d8c) refactor(core): unify messaging data handling *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T07:02:49+08:00*
 - [daa912b](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/daa912ba83a3a921f03a2a6e83be161a828ae714) refactor(notification): remove unused apprise base notification configuration *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T03:49:02+08:00*
 
 ### 💼 Other in beta12
@@ -24,6 +25,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🚜 Refactor in beta12
 
+- [6e01837](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/6e0183798cb393ff946a68db2299a12edec25f32) refactor(apprise): remove base param, simplify API *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T06:27:15+08:00*
 - [c796c66](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/c796c66afa67337c5a98617d385ddc9e1f20fbc6) refactor(main): use string forward reference for AppriseAPI *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T02:54:10+08:00*
 
 ### 📚 Documentation in beta12
@@ -716,4 +718,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-12-10T04:09:51.825338612+08:00
+generated using git-cliff at 2026-12-10T07:03:55.425501258+08:00
