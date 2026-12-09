@@ -1129,7 +1129,7 @@ class AppriseAPI:
 
 	async def queue_message(self, title: str, message: str):
 		"""Queues a message to be sent."""
-		await self.queue.put(title, message)
+		await self.queue.put((title, message))
 
 	async def run(self, stop_event: asyncio.Event):
 		"""Runs the notification worker."""
@@ -1149,13 +1149,13 @@ class AppriseAPI:
 		logging.info('Starting Apprise message worker...')
 		while not stop_event.is_set():
 			try:
-				title, body = await asyncio.wait_for(self.queue.get(), timeout=1.0)
+				title, message = await asyncio.wait_for(self.queue.get(), timeout=1.0)
 			except TimeoutError:
 				continue
-			message = f'\n{body}\n\n<code>{self.app_name}</code>'
+			body = f'\n{message}\n\n<code>{self.app_name}</code>'
 			try:
 				loop = asyncio.get_running_loop()
-				success = await loop.run_in_executor(None, lambda: self.apobj.notify(body=message, title=title, body_format=apprise.NotifyFormat.HTML))
+				success = await loop.run_in_executor(None, lambda: self.apobj.notify(body=body, title=title, body_format=apprise.NotifyFormat.HTML))
 				if success:
 					logging.info('Notification sent via Apprise successfully.')
 			except Exception as e:
