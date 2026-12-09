@@ -456,7 +456,7 @@ class TalkgroupManager:
 class DataUpdater:
 	"""Handles downloading and updating the user database."""
 
-	def __init__(self, apprise_api: AppriseAPI, project_url: str, target_dir: str = '.temp'):
+	def __init__(self, apprise_api: 'AppriseAPI', project_url: str, target_dir: str = '.temp'):
 		self.apprise_api = apprise_api
 		self.project_url = project_url
 		self.target_dir = target_dir
