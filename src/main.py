@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 
-# Telegram bot to monitor the last transmissions of a MMDVM gateway.
+# Monitor the last transmissions of a MMDVM gateway.
 # 	Copyright (C) 2026  HafiziRuslan
 #
 # 	This program is free software: you can redistribute it and/or modify
@@ -453,7 +453,7 @@ class TalkgroupManager:
 
 
 class DataUpdater:
-	"""Handles downloading and updating the user database."""
+	"""Handles downloading and updating the user data."""
 
 	def __init__(self, apprise_api: 'AppriseAPI', project_url: str, target_dir: str = '.temp'):
 		self.apprise_api = apprise_api
@@ -465,9 +465,10 @@ class DataUpdater:
 			os.makedirs(self.target_dir)
 
 	async def update_user_db(self):
-		"""Downloads, extracts, and process the user database files using streaming."""
+		"""Downloads, extracts, and process the user data files using streaming."""
+		title = 'User Data'
 		try:
-			logging.info('Searching for user database at %s', self.url)
+			logging.info('Searching for user data at %s', self.url)
 			user_agent = f'{self.apprise_api.app_name} (+{self.project_url})'
 			async with httpx.AsyncClient(headers={'User-Agent': user_agent}) as client:
 				for rid_file in ['dmrid.dat', 'dstar_repeaters.json', 'nxdn.csv', 'nxdn_repeaters.json', 'p25_repeaters.json', 'rptrs.json', 'users.json']:
@@ -487,13 +488,13 @@ class DataUpdater:
 						self._process_file(file_path)
 					except Exception as rid_err:
 						logging.error('Failed to download %s from RadioID.net: %s', rid_file, rid_err)
-						await self.apprise_api.queue_message(f'❌ {rid_file} download <b>failed</b>.\nError: {rid_err}')
+						await self.apprise_api.queue_message(title, f'❌ {rid_file} download <b>failed</b>.\nError: {rid_err}')
 				page_response = await client.get(self.url, follow_redirects=True)
 				page_response.raise_for_status()
 				pattern = r'href="(?P<url>data/Anytone/D868UV/ALL/contacts_ALL_.*?\.zip)"'
 				match = re.search(pattern, page_response.text)
 				if not match:
-					logging.error('Could not find user database at %s', self.url)
+					logging.error('Could not find user data at %s', self.url)
 					return
 				zip_url = f'{self.url.rsplit("/", 1)[0]}/{match.group("url")}'
 				logging.info('Found zip link: %s. Extracting...', zip_url)
@@ -512,11 +513,11 @@ class DataUpdater:
 							self._process_file(file_path)
 							break
 				os.remove(zip_path)
-				logging.info('Successfully updated user databases in %s', self.target_dir)
-				await self.apprise_api.queue_message('✔️ User databases update <b>success</b>!')
+				logging.info('Successfully updated user data in %s', self.target_dir)
+				await self.apprise_api.queue_message(title, '✔️ User data update <b>success</b>!')
 		except Exception as e:
-			logging.error('Failed to update user databases: %s', e)
-			await self.apprise_api.queue_message(f'❌ User databases update <b>failed</b>.\nError: {e}')
+			logging.error('Failed to update user data: %s', e)
+			await self.apprise_api.queue_message(title, f'❌ User data update <b>failed</b>.\nError: {e}')
 
 	def _process_file(self, file_path: str):
 		"""Processes downloaded files: filters CSV. JSON prettification is skipped to save memory."""
@@ -541,6 +542,7 @@ class DataUpdater:
 	async def run(self, stop_event: asyncio.Event):
 		"""Schedules the update task weekly on Monday at 06:00 - 07:00 UTC."""
 		db_files = ['dmrid.dat', 'dstar_repeaters.json', 'nxdn.csv', 'nxdn_repeaters.json', 'p25_repeaters.json', 'rptrs.json', 'user.csv', 'users.json']
+		title = 'User Data'
 
 		def is_outdated(file_path: str) -> bool:
 			if not os.path.exists(file_path):
@@ -561,8 +563,8 @@ class DataUpdater:
 			if now >= target_time:
 				target_time += dt.timedelta(weeks=1)
 			wait_seconds = (target_time - now).total_seconds()
-			logging.info('Next user database update at %s', target_time.astimezone().isoformat(timespec='seconds'))
-			await self.apprise_api.queue_message(f'ℹ️ Next user database update at <i>{target_time.astimezone().isoformat(timespec="seconds")}</i>...')
+			logging.info('Next user update at %s', target_time.astimezone().isoformat(timespec='seconds'))
+			await self.apprise_api.queue_message(title, f'ℹ️ Next user database at <i>{target_time.astimezone().isoformat(timespec="seconds")}</i>...')
 			try:
 				await asyncio.wait_for(stop_event.wait(), timeout=wait_seconds)
 			except TimeoutError:
@@ -1064,16 +1066,16 @@ class MMDVMLogLine:
 					caller_details = alternative_name
 		return caller_details
 
-	def get_telegram_message(self) -> str:
-		"""Returns a formatted message for Telegram using class-cached icons."""
+	def get_message(self) -> str:
+		"""Returns a formatted message using class-cached icons."""
 		mode_icon = self._ICONS.get(self.mode, '📶')
 		display_mode = 'DVSwitch' if self.mode in ('DVS', 'DVSwitch') else self.mode
 
-		message = f'{mode_icon} <b>Mode</b>: {display_mode}'
+		time = (self.timestamp.replace(tzinfo=dt.UTC) or dt.datetime.now()).astimezone().isoformat(timespec='milliseconds')
+		message += f'🕒 <b>Time</b>: {time}'
+		message = f'\n{mode_icon} <b>Mode</b>: {display_mode}'
 		if self.mode == 'DMR' or self.mode == 'DMR-D':
 			message += f' (Slot {self.slot})'
-		time = (self.timestamp.replace(tzinfo=dt.UTC) or dt.datetime.now()).astimezone().isoformat(timespec='milliseconds')
-		message += f'\n🕒 <b>Time</b>: {time}'
 		if self.url:
 			message += f'\n🎙️ <b>Caller</b>: <a href="{self.url}">{self.callsign}</a>{self.get_caller_location()}'
 		else:
@@ -1109,7 +1111,7 @@ class MMDVMLogLine:
 				message += '\n\nℹ️ <b>Action</b>: Get repeater info'
 			elif self.destination.endswith('E'):
 				message += '\n\n🔄 <b>Action</b>: Echo test'
-		return message
+		return f'{self.mode} Last Heard', message
 
 
 class AppriseAPI:
@@ -1125,9 +1127,9 @@ class AppriseAPI:
 			if url:
 				self.apobj.add(url)
 
-	async def queue_message(self, message: str):
+	async def queue_message(self, title: str, message: str):
 		"""Queues a message to be sent."""
-		await self.queue.put(message)
+		await self.queue.put(title, message)
 
 	async def run(self, stop_event: asyncio.Event):
 		"""Runs the notification worker."""
@@ -1147,15 +1149,13 @@ class AppriseAPI:
 		logging.info('Starting Apprise message worker...')
 		while not stop_event.is_set():
 			try:
-				apprise_body = await asyncio.wait_for(self.queue.get(), timeout=1.0)
+				title, body = await asyncio.wait_for(self.queue.get(), timeout=1.0)
 			except TimeoutError:
 				continue
-			message = f'{apprise_body}\n\n<code>{self.app_name}</code>'
+			message = f'\n{body}\n\n<code>{self.app_name}</code>'
 			try:
 				loop = asyncio.get_running_loop()
-				success = await loop.run_in_executor(
-					None, lambda: self.apobj.notify(body=message, title=self.app_name.split('/')[0], body_format=apprise.NotifyFormat.HTML)
-				)
+				success = await loop.run_in_executor(None, lambda: self.apobj.notify(body=message, title=title, body_format=apprise.NotifyFormat.HTML))
 				if success:
 					logging.info('Notification sent via Apprise successfully.')
 			except Exception as e:
@@ -1165,7 +1165,7 @@ class AppriseAPI:
 
 
 class LogObserver:
-	"""Watches the MMDVM logs and sends updates via the Telegram bot."""
+	"""Watches the MMDVM logs and sends updates via Apprise."""
 
 	def __init__(
 		self, data_manager: DataManager, apprise_api: AppriseAPI, ignore_time_messages: bool = True, relevant_log_patterns: list[str] | None = None
@@ -1187,13 +1187,12 @@ class LogObserver:
 				if current_log_path != latest_log:
 					logging.info('Switching to new log file: %s', latest_log)
 					if latest_log:
-						app_name_short = self.apprise_api.app_name.split('/')[0]
-						msg = f'📃 {app_name_short} '
+						title = 'Logging'
 						if current_log_path:
-							msg += f'Log Changed\nOld Log: <s>{os.path.basename(current_log_path)}</s>\n<b>New Log</b>: {os.path.basename(latest_log)}'
+							msg = f'Log Changed\nOld Log: <s>{os.path.basename(current_log_path)}</s>\n<b>New Log</b>: {os.path.basename(latest_log)}'
 						else:
-							msg += f'Monitoring\n<b>Log</b>: {os.path.basename(latest_log)}'
-						await self.apprise_api.queue_message(msg)
+							msg = f'Monitoring\n<b>Log</b>: {os.path.basename(latest_log)}'
+						await self.apprise_api.queue_message(title, msg)
 					current_log_path = latest_log
 				if current_log_path:
 					await self._process_log_file(current_log_path, last_event)
@@ -1227,15 +1226,15 @@ class LogObserver:
 		"""Handles a new log entry."""
 		logging.info('New log entry: %s', parsed_line)
 		if not (self.ignore_time_messages and '/TIME' in parsed_line.callsign):
-			apprise_body = parsed_line.get_telegram_message()
-			if apprise_body:
-				await self.apprise_api.queue_message(apprise_body)
+			title, body = parsed_line.get_message()
+			if body:
+				await self.apprise_api.queue_message(title, body)
 		elif self.ignore_time_messages:
 			logging.info('Ignoring time message from gateway.')
 
 
 async def main():
-	"""Main function to initialize and run the Telegram bot and logs observer."""
+	"""Main function to initialize and run the Apprise and logs observer."""
 	config = ConfigManager()
 	data_manager = DataManager()
 	apprise_api = AppriseAPI(config.apprise_urls, config.app_name)
@@ -1249,14 +1248,13 @@ async def main():
 		loop.add_signal_handler(sig, lambda: stop_event.set())
 	bot_task = asyncio.create_task(apprise_api.run(stop_event))
 	updater_task = asyncio.create_task(data_updater.run(stop_event))
-	app_name_short = config.app_name.split('/')[0]
-	await apprise_api.queue_message(f'🚀 {app_name_short} Started')
+	await apprise_api.queue_message('Script', 'Started')
 	try:
 		await log_observer.run(stop_event)
 	except asyncio.CancelledError:
 		logging.info('Main loop cancelled.')
 	finally:
-		await apprise_api.queue_message(f'🛑 {app_name_short} Stopping')
+		await apprise_api.queue_message('Script', 'Stopping')
 		if not stop_event.is_set():
 			stop_event.set()
 		await asyncio.gather(bot_task, updater_task, return_exceptions=True)
