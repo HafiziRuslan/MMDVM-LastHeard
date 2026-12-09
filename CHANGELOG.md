@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta12] - (2026-12-10T02:54:10+08:00)
+## [beta12] - (2026-12-10T03:49:02+08:00)
 
-- 14 commit(s) contributed to the release.
+- 15 commit(s) contributed to the release.
 - 37 day(s) passed between releases.
 
 ### 🚀 Features in beta12
@@ -13,6 +13,10 @@ All notable changes to this project will be documented in this file.
 - [e29fda5](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/e29fda57139745d779bf1f6952318e31013e4996) feat(notification): replace telegram bot with apprise for multi-service notifications *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T02:35:13+08:00*
 - [4c6586b](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/4c6586b42038406f8d083c5c99f44ccea321eaba) feat(deps): update certifi and humanize *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-25T21:51:53+08:00*
 - [ff6d803](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/ff6d8035f038821029aa95e8cafa3bca598dea79) feat(radioid): add RadioID.net API token support *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-12T04:07:54+08:00*
+
+### 🐛 Bug Fixes in beta12
+
+- [daa912b](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/daa912ba83a3a921f03a2a6e83be161a828ae714) refactor(notification): remove unused apprise base notification configuration *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T03:49:02+08:00*
 
 ### 💼 Other in beta12
 
@@ -711,4 +715,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-12-10T02:55:15.240547905+08:00
+generated using git-cliff at 2026-12-10T03:50:44.632402506+08:00
