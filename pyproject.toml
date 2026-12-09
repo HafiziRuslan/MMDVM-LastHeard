@@ -1,8 +1,8 @@
 [project]
 name = 'MMDVM-LastHeard'
-version = '0.1b11'
-description = 'Telegram bot to monitor the last transmissions of a MMDVM gateway'
-keywords = ['amateur-radio', 'mmdvm', 'digital-voice', 'pi-star', 'wpsd', 'dvswitch']
+version = '0.1b12'
+description = 'Monitor the last transmissions of a MMDVM gateway and send to multi services via Apprise-API'
+keywords = ['amateur-radio', 'mmdvm', 'digital-voice', 'pi-star', 'wpsd', 'dvswitch', 'apprise-api']
 readme = 'README.md'
 license = 'GPL-3.0-or-later'
 license-files = ['LICENSE']
@@ -31,9 +31,10 @@ urls.history = 'https://github.com/HafiziRuslan/MMDVM-LastHeard/blob/master/CHAN
 urls.issuetracker = 'https://github.com/HafiziRuslan/MMDVM-LastHeard/issues'
 requires-python = '>= 3.13'
 dependencies = [
+  'apprise',
+  'httpx',
   'humanize',
   'python-dotenv',
-  'python-telegram-bot',
   'safezip',
 ]
 

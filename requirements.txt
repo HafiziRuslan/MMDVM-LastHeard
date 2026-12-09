@@ -1,28 +1,51 @@
 anyio==4.16.0
     # via httpx
+apprise==2.4.0
+    # via mmdvm-lastheard
 certifi==2026.11.20
     # via
+    #   apprise
     #   httpcore
     #   httpx
+    #   requests
+charset-normalizer==3.5.3
+    # via requests
+click==8.5.1
+    # via apprise
 h11==0.16.0
     # via httpcore
 httpcore==1.0.9
-    # via
-    #   httpx
-    #   python-telegram-bot
-httpx==0.28.1
-    # via python-telegram-bot
+    # via httpx
+httpx==0.29.0
+    # via mmdvm-lastheard
 humanize==4.17.0
     # via mmdvm-lastheard
-idna==3.20
+idna==3.21
     # via
     #   anyio
     #   httpx
+    #   requests
+markdown==3.11.4
+    # via apprise
+oauthlib==4.0.1
+    # via requests-oauthlib
 python-dotenv==1.2.4
     # via mmdvm-lastheard
-python-telegram-bot==22.8
-    # via mmdvm-lastheard
-safezip==0.2
+pyyaml==6.0.4
+    # via apprise
+requests==2.34.2
+    # via
+    #   apprise
+    #   requests-oauthlib
+requests-oauthlib==2.0.0
+    # via apprise
+safezip==0.2.1
     # via mmdvm-lastheard
 typing-extensions==4.16.0 ; python_full_version < '3.15'
     # via anyio
+tzdata==2026.6 ; sys_platform == 'win32'
+    # via apprise
+urllib3==2.8.0
+    # via
+    #   apprise
+    #   requests

@@ -2,21 +2,21 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "version": 1,
-  "serialNumber": "urn:uuid:9976ecdd-4ff4-46b2-a961-fbbf02f0221c",
+  "serialNumber": "urn:uuid:44b35a7b-52ec-40cd-bbc0-1afaee9b4051",
   "metadata": {
-    "timestamp": "2026-12-03T17:07:31.634830900Z",
+    "timestamp": "2026-12-09T18:30:38.652118900Z",
     "tools": [
       {
         "vendor": "Astral Software Inc.",
         "name": "uv",
-        "version": "0.13.12"
+        "version": "0.13.13"
       }
     ],
     "component": {
       "type": "library",
-      "bom-ref": "mmdvm-lastheard-1@0.1b11",
+      "bom-ref": "mmdvm-lastheard-1@0.1b12",
       "name": "mmdvm-lastheard",
-      "version": "0.1b11",
+      "version": "0.1b12",
       "properties": [
         {
           "name": "uv:package:is_project_root",
@@ -35,70 +35,119 @@
     },
     {
       "type": "library",
-      "bom-ref": "certifi-3@2026.11.20",
+      "bom-ref": "apprise-3@2.4.0",
+      "name": "apprise",
+      "version": "2.4.0",
+      "purl": "pkg:pypi/apprise@2.4.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "certifi-4@2026.11.20",
       "name": "certifi",
       "version": "2026.11.20",
       "purl": "pkg:pypi/certifi@2026.11.20"
     },
     {
       "type": "library",
-      "bom-ref": "h11-4@0.16.0",
+      "bom-ref": "charset-normalizer-5@3.5.3",
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "purl": "pkg:pypi/charset-normalizer@3.5.3"
+    },
+    {
+      "type": "library",
+      "bom-ref": "click-6@8.5.1",
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "h11-7@0.16.0",
       "name": "h11",
       "version": "0.16.0",
       "purl": "pkg:pypi/h11@0.16.0"
     },
     {
       "type": "library",
-      "bom-ref": "httpcore-5@1.0.9",
+      "bom-ref": "httpcore-8@1.0.9",
       "name": "httpcore",
       "version": "1.0.9",
       "purl": "pkg:pypi/httpcore@1.0.9"
     },
     {
       "type": "library",
-      "bom-ref": "httpx-6@0.28.1",
+      "bom-ref": "httpx-9@0.29.0",
       "name": "httpx",
-      "version": "0.28.1",
-      "purl": "pkg:pypi/httpx@0.28.1"
+      "version": "0.29.0",
+      "purl": "pkg:pypi/httpx@0.29.0"
     },
     {
       "type": "library",
-      "bom-ref": "humanize-7@4.17.0",
+      "bom-ref": "humanize-10@4.17.0",
       "name": "humanize",
       "version": "4.17.0",
       "purl": "pkg:pypi/humanize@4.17.0"
     },
     {
       "type": "library",
-      "bom-ref": "idna-8@3.20",
+      "bom-ref": "idna-11@3.21",
       "name": "idna",
-      "version": "3.20",
-      "purl": "pkg:pypi/idna@3.20"
+      "version": "3.21",
+      "purl": "pkg:pypi/idna@3.21"
     },
     {
       "type": "library",
-      "bom-ref": "python-dotenv-9@1.2.4",
+      "bom-ref": "markdown-12@3.11.4",
+      "name": "markdown",
+      "version": "3.11.4",
+      "purl": "pkg:pypi/markdown@3.11.4"
+    },
+    {
+      "type": "library",
+      "bom-ref": "oauthlib-13@4.0.1",
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "purl": "pkg:pypi/oauthlib@4.0.1"
+    },
+    {
+      "type": "library",
+      "bom-ref": "python-dotenv-14@1.2.4",
       "name": "python-dotenv",
       "version": "1.2.4",
       "purl": "pkg:pypi/python-dotenv@1.2.4"
     },
     {
       "type": "library",
-      "bom-ref": "python-telegram-bot-10@22.8",
-      "name": "python-telegram-bot",
-      "version": "22.8",
-      "purl": "pkg:pypi/python-telegram-bot@22.8"
+      "bom-ref": "pyyaml-15@6.0.4",
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4"
     },
     {
       "type": "library",
-      "bom-ref": "safezip-11@0.2",
+      "bom-ref": "requests-16@2.34.2",
+      "name": "requests",
+      "version": "2.34.2",
+      "purl": "pkg:pypi/requests@2.34.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "requests-oauthlib-17@2.0.0",
+      "name": "requests-oauthlib",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/requests-oauthlib@2.0.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "safezip-18@0.2.1",
       "name": "safezip",
-      "version": "0.2",
-      "purl": "pkg:pypi/safezip@0.2"
+      "version": "0.2.1",
+      "purl": "pkg:pypi/safezip@0.2.1"
     },
     {
       "type": "library",
-      "bom-ref": "typing-extensions-12@4.16.0",
+      "bom-ref": "typing-extensions-19@4.16.0",
       "name": "typing-extensions",
       "version": "4.16.0",
       "purl": "pkg:pypi/typing-extensions@4.16.0",
@@ -108,68 +157,132 @@
           "value": "python_full_version < '3.15'"
         }
       ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "tzdata-20@2026.6",
+      "name": "tzdata",
+      "version": "2026.6",
+      "purl": "pkg:pypi/tzdata@2026.6",
+      "properties": [
+        {
+          "name": "uv:package:marker",
+          "value": "sys_platform == 'win32'"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "urllib3-21@2.8.0",
+      "name": "urllib3",
+      "version": "2.8.0",
+      "purl": "pkg:pypi/urllib3@2.8.0"
     }
   ],
   "dependencies": [
     {
       "ref": "anyio-2@4.16.0",
       "dependsOn": [
-        "idna-8@3.20",
-        "typing-extensions-12@4.16.0"
+        "idna-11@3.21",
+        "typing-extensions-19@4.16.0"
       ]
     },
     {
-      "ref": "certifi-3@2026.11.20"
-    },
-    {
-      "ref": "h11-4@0.16.0"
-    },
-    {
-      "ref": "httpcore-5@1.0.9",
+      "ref": "apprise-3@2.4.0",
       "dependsOn": [
-        "certifi-3@2026.11.20",
-        "h11-4@0.16.0"
+        "certifi-4@2026.11.20",
+        "click-6@8.5.1",
+        "markdown-12@3.11.4",
+        "pyyaml-15@6.0.4",
+        "requests-16@2.34.2",
+        "requests-oauthlib-17@2.0.0",
+        "tzdata-20@2026.6",
+        "urllib3-21@2.8.0"
       ]
     },
     {
-      "ref": "httpx-6@0.28.1",
+      "ref": "certifi-4@2026.11.20"
+    },
+    {
+      "ref": "charset-normalizer-5@3.5.3"
+    },
+    {
+      "ref": "click-6@8.5.1"
+    },
+    {
+      "ref": "h11-7@0.16.0"
+    },
+    {
+      "ref": "httpcore-8@1.0.9",
+      "dependsOn": [
+        "certifi-4@2026.11.20",
+        "h11-7@0.16.0"
+      ]
+    },
+    {
+      "ref": "httpx-9@0.29.0",
       "dependsOn": [
         "anyio-2@4.16.0",
-        "certifi-3@2026.11.20",
-        "httpcore-5@1.0.9",
-        "idna-8@3.20"
+        "certifi-4@2026.11.20",
+        "httpcore-8@1.0.9",
+        "idna-11@3.21"
       ]
     },
     {
-      "ref": "humanize-7@4.17.0"
+      "ref": "humanize-10@4.17.0"
     },
     {
-      "ref": "idna-8@3.20"
+      "ref": "idna-11@3.21"
     },
     {
-      "ref": "mmdvm-lastheard-1@0.1b11",
+      "ref": "markdown-12@3.11.4"
+    },
+    {
+      "ref": "mmdvm-lastheard-1@0.1b12",
       "dependsOn": [
-        "humanize-7@4.17.0",
-        "python-dotenv-9@1.2.4",
-        "python-telegram-bot-10@22.8",
-        "safezip-11@0.2"
+        "apprise-3@2.4.0",
+        "httpx-9@0.29.0",
+        "humanize-10@4.17.0",
+        "python-dotenv-14@1.2.4",
+        "safezip-18@0.2.1"
       ]
     },
     {
-      "ref": "python-dotenv-9@1.2.4"
+      "ref": "oauthlib-13@4.0.1"
     },
     {
-      "ref": "python-telegram-bot-10@22.8",
+      "ref": "python-dotenv-14@1.2.4"
+    },
+    {
+      "ref": "pyyaml-15@6.0.4"
+    },
+    {
+      "ref": "requests-16@2.34.2",
       "dependsOn": [
-        "httpcore-5@1.0.9",
-        "httpx-6@0.28.1"
+        "certifi-4@2026.11.20",
+        "charset-normalizer-5@3.5.3",
+        "idna-11@3.21",
+        "urllib3-21@2.8.0"
       ]
     },
     {
-      "ref": "safezip-11@0.2"
+      "ref": "requests-oauthlib-17@2.0.0",
+      "dependsOn": [
+        "oauthlib-13@4.0.1",
+        "requests-16@2.34.2"
+      ]
     },
     {
-      "ref": "typing-extensions-12@4.16.0"
+      "ref": "safezip-18@0.2.1"
+    },
+    {
+      "ref": "typing-extensions-19@4.16.0"
+    },
+    {
+      "ref": "tzdata-20@2026.6"
+    },
+    {
+      "ref": "urllib3-21@2.8.0"
     }
   ]
 }
