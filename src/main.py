@@ -1123,8 +1123,8 @@ class AppriseAPI:
 		self.queue = asyncio.Queue()
 		self.apobj = apprise.Apprise()
 
-		if self.base:
-			apprise.Apprise(NotifyBase=self.base)
+		# if self.base:
+			# apprise.NotifyBase(self.base)
 		for url in self.urls:
 			if url:
 				self.apobj.add(url)
