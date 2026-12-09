@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta12] - (2026-12-10T07:02:49+08:00)
+## [beta12] - (2026-12-10T07:32:33+08:00)
 
-- 18 commit(s) contributed to the release.
+- 19 commit(s) contributed to the release.
 - 37 day(s) passed between releases.
 
 ### 🚀 Features in beta12
@@ -39,6 +39,7 @@ All notable changes to this project will be documented in this file.
 
 ### ⚙️ Miscellaneous Tasks in beta12
 
+- [c1afabc](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/c1afabc86055a9f30d67b3f666377958998da17c) chore(apprise): adjust notification urls and queue *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T07:32:33+08:00*
 - [8966609](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/8966609a144421eaa41ec370d509f2f744a238b7) chore(.github): disable pip dependabot updates *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-04T01:16:20+08:00*
 - [d301a80](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/d301a805ea24194b6043f85645b33163ccd327bf) chore(deps): downgrade httpx to 0.28.1 and regenerate SBOM *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-04T01:08:57+08:00*
 - [27b027c](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/27b027cc2fc5d3556534d29ac478fe0cc57b62d8) chore(sbom): update software bill of materials *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-04T00:56:52+08:00*
@@ -718,4 +719,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-12-10T07:03:55.425501258+08:00
+generated using git-cliff at 2026-12-10T07:33:38.962790421+08:00
