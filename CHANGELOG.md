@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta12] - (2026-12-10T03:49:02+08:00)
+## [beta12] - (2026-12-10T04:08:45+08:00)
 
-- 15 commit(s) contributed to the release.
+- 16 commit(s) contributed to the release.
 - 37 day(s) passed between releases.
 
 ### 🚀 Features in beta12
@@ -28,6 +28,7 @@ All notable changes to this project will be documented in this file.
 
 ### 📚 Documentation in beta12
 
+- [fbe8142](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/fbe8142640e08e28ca893dbcfb75af0a5abfeba5) docs(config): update apprise host template in env sample *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T04:08:45+08:00*
 - [9e4afd6](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/9e4afd646cac1dcde0e6448208f176519251445c) docs(readme): simplify systemd service startup instructions *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-28T23:25:46+08:00*
 
 ### 🧪 Testing in beta12
@@ -715,4 +716,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-12-10T03:50:44.632402506+08:00
+generated using git-cliff at 2026-12-10T04:09:51.825338612+08:00
