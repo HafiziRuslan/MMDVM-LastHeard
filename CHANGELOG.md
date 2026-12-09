@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta12] - (2026-12-10T02:36:34+08:00)
+## [beta12] - (2026-12-10T02:54:10+08:00)
 
-- 13 commit(s) contributed to the release.
+- 14 commit(s) contributed to the release.
 - 37 day(s) passed between releases.
 
 ### 🚀 Features in beta12
@@ -17,6 +17,10 @@ All notable changes to this project will be documented in this file.
 ### 💼 Other in beta12
 
 - [f7e0b37](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/f7e0b3764728e83b88240fd632136bd83eac6662) Modify script execution instructions in README *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-08T19:14:17+08:00*
+
+### 🚜 Refactor in beta12
+
+- [c796c66](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/c796c66afa67337c5a98617d385ddc9e1f20fbc6) refactor(main): use string forward reference for AppriseAPI *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T02:54:10+08:00*
 
 ### 📚 Documentation in beta12
 
@@ -707,4 +711,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-12-10T02:37:56.489546164+08:00
+generated using git-cliff at 2026-12-10T02:55:15.240547905+08:00
