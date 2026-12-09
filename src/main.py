@@ -71,7 +71,6 @@ class ConfigManager:
 
 	def __init__(self):
 		load_dotenv()
-		self.apprise_host = os.getenv('APPRISE_HOST', '')
 		apprise_urls_raw = os.getenv('APPRISE_URLS', '')
 		self.apprise_urls = [url for url in apprise_urls_raw.split() if url]
 		self.ignore_kerchunk = os.getenv('IGNORE_KERCHUNK', 'true').lower() == 'true'
@@ -1116,15 +1115,12 @@ class MMDVMLogLine:
 class AppriseAPI:
 	"""Manages multi-service notifications via Apprise."""
 
-	def __init__(self, base: str, urls: str | list[str], app_name: str):
-		self.base = base if base else None
+	def __init__(self, urls: str | list[str], app_name: str):
 		self.urls = urls if isinstance(urls, list) else [urls]
 		self.app_name = app_name
 		self.queue = asyncio.Queue()
 		self.apobj = apprise.Apprise()
 
-		# if self.base:
-			# apprise.NotifyBase(self.base)
 		for url in self.urls:
 			if url:
 				self.apobj.add(url)
@@ -1242,7 +1238,7 @@ async def main():
 	"""Main function to initialize and run the Telegram bot and logs observer."""
 	config = ConfigManager()
 	data_manager = DataManager()
-	apprise_api = AppriseAPI(config.apprise_host, config.apprise_urls, config.app_name)
+	apprise_api = AppriseAPI(config.apprise_urls, config.app_name)
 	data_updater = DataUpdater(apprise_api, config.project_url)
 	log_observer = LogObserver(
 		data_manager, apprise_api, ignore_time_messages=config.gw_ignore_time_messages, relevant_log_patterns=config.relevant_log_patterns
