@@ -37,12 +37,11 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Optional
 
+import apprise
 import httpx
 import humanize
 from dotenv import load_dotenv
 from safezip import SafeZipFile
-from telegram.ext import Application as TelegramApplication
-from telegram.ext import ApplicationBuilder
 
 from codes import COUNTRY_CODES, MCC_CODES
 
@@ -72,9 +71,10 @@ class ConfigManager:
 
 	def __init__(self):
 		load_dotenv()
-		self.tg_bot_token = os.getenv('TG_BOTTOKEN', '')
-		self.tg_chat_id = os.getenv('TG_CHATID', '')
-		self.tg_topic_id = os.getenv('TG_TOPICID', '0')
+		self.apprise_host = os.getenv('APPRISE_HOST', '')
+		apprise_urls_raw = os.getenv('APPRISE_URLS', '')
+		self.apprise_urls = [url for url in apprise_urls_raw.split() if url]
+		self.ignore_kerchunk = os.getenv('IGNORE_KERCHUNK', 'true').lower() == 'true'
 		self.gw_ignore_time_messages = os.getenv('GW_IGNORE_MESSAGES', 'true').lower() == 'true'
 		log_level_map = {0: logging.CRITICAL + 1, 1: logging.DEBUG, 2: logging.INFO, 3: logging.WARNING, 4: logging.ERROR, 5: logging.CRITICAL}
 		log_level_raw = os.getenv('LOG_LEVEL')
@@ -88,8 +88,10 @@ class ConfigManager:
 		self.log_max_count = int(os.getenv('LOG_MAX_COUNT', '3'))
 		self.app_name, self.project_url = _get_app_metadata()
 		self.relevant_log_patterns = ['end of voice transmission', 'end of transmission', 'watchdog has expired']
-		if not self.tg_bot_token or not self.tg_chat_id:
-			logging.warning('TG_BOTTOKEN or TG_CHATID is not set in the environment variables.')
+		if not self.apprise_urls:
+			logging.warning('APPRISE_URLS is not set in the environment variables.')
+		if self.ignore_kerchunk:
+			logging.info('IGNORE_KERCHUNK is set to true, kerchunck will be ignored.')
 		if self.gw_ignore_time_messages:
 			logging.info('GW_IGNORE_MESSAGES is set to true, messages from the gateway will be ignored.')
 
@@ -168,7 +170,7 @@ class LoggingManager:
 
 	def _set_library_log_levels(self):
 		"""Sets specific log levels for external libraries."""
-		external_libs = ['humanize', 'python-dotenv', 'python-telegram-bot', 'httpx', 'hpack', 'urllib3']
+		external_libs = ['humanize', 'python-dotenv', 'apprise', 'httpx', 'hpack', 'urllib3', 'safezip']
 		for lib in external_libs:
 			logging.getLogger(lib).setLevel(self.log_level)
 
@@ -454,8 +456,8 @@ class TalkgroupManager:
 class DataUpdater:
 	"""Handles downloading and updating the user database."""
 
-	def __init__(self, telegram_bot: 'TelegramBot', project_url: str, target_dir: str = '.temp'):
-		self.telegram_bot = telegram_bot
+	def __init__(self, apprise_api: AppriseAPI, project_url: str, target_dir: str = '.temp'):
+		self.apprise_api = apprise_api
 		self.project_url = project_url
 		self.target_dir = target_dir
 		self.radioid_token = os.getenv('RADIOID_API_TOKEN', None)
@@ -467,7 +469,7 @@ class DataUpdater:
 		"""Downloads, extracts, and process the user database files using streaming."""
 		try:
 			logging.info('Searching for user database at %s', self.url)
-			user_agent = f'{self.telegram_bot.app_name} (+{self.project_url})'
+			user_agent = f'{self.apprise_api.app_name} (+{self.project_url})'
 			async with httpx.AsyncClient(headers={'User-Agent': user_agent}) as client:
 				for rid_file in ['dmrid.dat', 'dstar_repeaters.json', 'nxdn.csv', 'nxdn_repeaters.json', 'p25_repeaters.json', 'rptrs.json', 'users.json']:
 					try:
@@ -486,7 +488,7 @@ class DataUpdater:
 						self._process_file(file_path)
 					except Exception as rid_err:
 						logging.error('Failed to download %s from RadioID.net: %s', rid_file, rid_err)
-						await self.telegram_bot.queue_message(f'❌ {rid_file} download <b>failed</b>.\nError: {rid_err}')
+						await self.apprise_api.queue_message(f'❌ {rid_file} download <b>failed</b>.\nError: {rid_err}')
 				page_response = await client.get(self.url, follow_redirects=True)
 				page_response.raise_for_status()
 				pattern = r'href="(?P<url>data/Anytone/D868UV/ALL/contacts_ALL_.*?\.zip)"'
@@ -512,10 +514,10 @@ class DataUpdater:
 							break
 				os.remove(zip_path)
 				logging.info('Successfully updated user databases in %s', self.target_dir)
-				await self.telegram_bot.queue_message('✔️ User databases update <b>success</b>!')
+				await self.apprise_api.queue_message('✔️ User databases update <b>success</b>!')
 		except Exception as e:
 			logging.error('Failed to update user databases: %s', e)
-			await self.telegram_bot.queue_message(f'❌ User databases update <b>failed</b>.\nError: {e}')
+			await self.apprise_api.queue_message(f'❌ User databases update <b>failed</b>.\nError: {e}')
 
 	def _process_file(self, file_path: str):
 		"""Processes downloaded files: filters CSV. JSON prettification is skipped to save memory."""
@@ -561,7 +563,7 @@ class DataUpdater:
 				target_time += dt.timedelta(weeks=1)
 			wait_seconds = (target_time - now).total_seconds()
 			logging.info('Next user database update at %s', target_time.astimezone().isoformat(timespec='seconds'))
-			await self.telegram_bot.queue_message(f'ℹ️ Next user database update at <i>{target_time.astimezone().isoformat(timespec="seconds")}</i>...')
+			await self.apprise_api.queue_message(f'ℹ️ Next user database update at <i>{target_time.astimezone().isoformat(timespec="seconds")}</i>...')
 			try:
 				await asyncio.wait_for(stop_event.wait(), timeout=wait_seconds)
 			except TimeoutError:
@@ -1111,62 +1113,57 @@ class MMDVMLogLine:
 		return message
 
 
-class TelegramBot:
-	"""Manages the Telegram bot application and message queue."""
+class AppriseAPI:
+	"""Manages multi-service notifications via Apprise."""
 
-	def __init__(self, token: str, chat_id: str, topic_id: str, app_name: str):
-		self.token = token
-		self.chat_id = chat_id
-		self.topic_id = topic_id
-		self.app: TelegramApplication | None = None
+	def __init__(self, base: str, urls: str | list[str], app_name: str):
+		self.base = base if base else None
+		self.urls = urls if isinstance(urls, list) else [urls]
 		self.app_name = app_name
 		self.queue = asyncio.Queue()
+		self.apobj = apprise.Apprise()
+
+		if self.base:
+			apprise.Apprise(NotifyBase=self.base)
+		for url in self.urls:
+			if url:
+				self.apobj.add(url)
 
 	async def queue_message(self, message: str):
 		"""Queues a message to be sent."""
 		await self.queue.put(message)
 
 	async def run(self, stop_event: asyncio.Event):
-		"""Runs the Telegram bot and message worker."""
-		if not self.token:
-			logging.error('Telegram token not provided. Bot will not start.')
+		"""Runs the notification worker."""
+		if not len(self.apobj):
+			logging.error('No Apprise notification URLs provided. Notifier will not start.')
 			return
 		try:
-			self.app = ApplicationBuilder().token(self.token).build()
-			logging.info('Telegram application built successfully.')
-			async with self.app:
-				await self.app.initialize()
-				await self.app.start()
-				logging.info('Telegram bot started successfully.')
-				worker_task = asyncio.create_task(self._worker(stop_event))
-				await stop_event.wait()
-				await worker_task
-				await self.app.stop()
-				await self.app.shutdown()
+			logging.info('Apprise notification manager started successfully.')
+			worker_task = asyncio.create_task(self._worker(stop_event))
+			await stop_event.wait()
+			await worker_task
 		except Exception as e:
-			logging.error('Error running Telegram bot: %s', e)
+			logging.error('Error running Apprise notification worker: %s', e)
 
 	async def _worker(self, stop_event: asyncio.Event):
-		"""Worker to process and send Telegram messages from the queue."""
-		logging.info('Starting Telegram message worker...')
+		"""Worker to process and send messages from the queue using Apprise."""
+		logging.info('Starting Apprise message worker...')
 		while not stop_event.is_set():
 			try:
-				tg_message = await asyncio.wait_for(self.queue.get(), timeout=1.0)
+				apprise_body = await asyncio.wait_for(self.queue.get(), timeout=1.0)
 			except TimeoutError:
 				continue
-			message = f'{tg_message}\n\n<code>{self.app_name}</code>'
-			if self.app:
-				try:
-					botmsg = await self.app.bot.send_message(
-						chat_id=self.chat_id,
-						message_thread_id=self.topic_id,
-						text=message,
-						parse_mode='HTML',
-						link_preview_options={'is_disabled': True, 'prefer_small_media': True, 'show_above_text': True},
-					)
-					logging.info('Sent message to Telegram: %s/%s/%s', botmsg.chat_id, botmsg.message_thread_id, botmsg.message_id)
-				except Exception as e:
-					logging.error('Failed to send message to Telegram: %s', e)
+			message = f'{apprise_body}\n\n<code>{self.app_name}</code>'
+			try:
+				loop = asyncio.get_running_loop()
+				success = await loop.run_in_executor(
+					None, lambda: self.apobj.notify(body=message, title=self.app_name.split('/')[0], body_format=apprise.NotifyFormat.HTML)
+				)
+				if success:
+					logging.info('Notification sent via Apprise successfully.')
+			except Exception as e:
+				logging.error('Failed to send notification via Apprise: %s', e)
 			self.queue.task_done()
 			await asyncio.sleep(0.5)
 
@@ -1175,10 +1172,10 @@ class LogObserver:
 	"""Watches the MMDVM logs and sends updates via the Telegram bot."""
 
 	def __init__(
-		self, data_manager: DataManager, telegram_bot: TelegramBot, ignore_time_messages: bool = True, relevant_log_patterns: list[str] | None = None
+		self, data_manager: DataManager, apprise_api: AppriseAPI, ignore_time_messages: bool = True, relevant_log_patterns: list[str] | None = None
 	):
 		self.data_manager = data_manager
-		self.telegram_bot = telegram_bot
+		self.apprise_api = apprise_api
 		self.log_reader = data_manager.log_reader
 		self.ignore_time_messages = ignore_time_messages
 		self.relevant_log_patterns = relevant_log_patterns or []
@@ -1194,13 +1191,13 @@ class LogObserver:
 				if current_log_path != latest_log:
 					logging.info('Switching to new log file: %s', latest_log)
 					if latest_log:
-						app_name_short = self.telegram_bot.app_name.split('/')[0]
+						app_name_short = self.apprise_api.app_name.split('/')[0]
 						msg = f'📃 {app_name_short} '
 						if current_log_path:
 							msg += f'Log Changed\nOld Log: <s>{os.path.basename(current_log_path)}</s>\n<b>New Log</b>: {os.path.basename(latest_log)}'
 						else:
 							msg += f'Monitoring\n<b>Log</b>: {os.path.basename(latest_log)}'
-						await self.telegram_bot.queue_message(msg)
+						await self.apprise_api.queue_message(msg)
 					current_log_path = latest_log
 				if current_log_path:
 					await self._process_log_file(current_log_path, last_event)
@@ -1234,9 +1231,9 @@ class LogObserver:
 		"""Handles a new log entry."""
 		logging.info('New log entry: %s', parsed_line)
 		if not (self.ignore_time_messages and '/TIME' in parsed_line.callsign):
-			tg_message = parsed_line.get_telegram_message()
-			if tg_message:
-				await self.telegram_bot.queue_message(tg_message)
+			apprise_body = parsed_line.get_telegram_message()
+			if apprise_body:
+				await self.apprise_api.queue_message(apprise_body)
 		elif self.ignore_time_messages:
 			logging.info('Ignoring time message from gateway.')
 
@@ -1245,25 +1242,25 @@ async def main():
 	"""Main function to initialize and run the Telegram bot and logs observer."""
 	config = ConfigManager()
 	data_manager = DataManager()
-	telegram_bot = TelegramBot(config.tg_bot_token, config.tg_chat_id, config.tg_topic_id, config.app_name)
-	data_updater = DataUpdater(telegram_bot, config.project_url)
+	apprise_api = AppriseAPI(config.apprise_host, config.apprise_urls, config.app_name)
+	data_updater = DataUpdater(apprise_api, config.project_url)
 	log_observer = LogObserver(
-		data_manager, telegram_bot, ignore_time_messages=config.gw_ignore_time_messages, relevant_log_patterns=config.relevant_log_patterns
+		data_manager, apprise_api, ignore_time_messages=config.gw_ignore_time_messages, relevant_log_patterns=config.relevant_log_patterns
 	)
 	stop_event = asyncio.Event()
 	loop = asyncio.get_running_loop()
 	for sig in (signal.SIGINT, signal.SIGTERM):
 		loop.add_signal_handler(sig, lambda: stop_event.set())
-	bot_task = asyncio.create_task(telegram_bot.run(stop_event))
+	bot_task = asyncio.create_task(apprise_api.run(stop_event))
 	updater_task = asyncio.create_task(data_updater.run(stop_event))
 	app_name_short = config.app_name.split('/')[0]
-	await telegram_bot.queue_message(f'🚀 {app_name_short} Started')
+	await apprise_api.queue_message(f'🚀 {app_name_short} Started')
 	try:
 		await log_observer.run(stop_event)
 	except asyncio.CancelledError:
 		logging.info('Main loop cancelled.')
 	finally:
-		await telegram_bot.queue_message(f'🛑 {app_name_short} Stopping')
+		await apprise_api.queue_message(f'🛑 {app_name_short} Stopping')
 		if not stop_event.is_set():
 			stop_event.set()
 		await asyncio.gather(bot_task, updater_task, return_exceptions=True)

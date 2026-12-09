@@ -1,4 +1,4 @@
-# MMDVM Last Heard Bot
+# MMDVM Last Heard
 
 <div style="text-align: center;">
 
@@ -23,17 +23,17 @@
 
 ## About
 
-**MMDVM Last Heard Bot** is a Python-based utility designed for amateur radio operators to monitor their digital voice activity remotely. The bot tracks MMDVMHost log files in real-time, parses transmission data from various digital modes (DMR, D-STAR, YSF), and sends formatted "Last Heard" notifications to a specified Telegram chat. This allows hotspot and repeater owners to stay updated on local activity without needing to access the physical dashboard.
+**MMDVM Last Heard** is a Python-based utility designed for amateur radio operators to monitor their digital voice activity remotely. The script tracks MMDVMHost log in real-time, parses transmission data from various digital modes (DMR, D-STAR, YSF), and sends formatted "Last Heard" notifications to specified services via Apprise-API. This allows hotspot or repeater owners to stay updated on local activities without needing to access the physical dashboard.
 
 ## Features
 
 ### Current Features
 
-- **Real-time Monitoring**: Automatically tracks MMDVMHost log files for new activity.
+- **Real-time Monitoring**: Automatically tracks MMDVMHost log for new activity.
 - **Multi-Mode Support**: Parses and formats transmission data for:
   - **Digital Voice**: DMR, D-STAR, and YSF (C4FM).
   - **Digital Data**: YSF (C4FM).
-- **Telegram Integration**: Sends instant notifications to a specific Telegram chat or group.
+- **Apprise Integration**: Sends instant notifications to specific services via Apprise-API.
 - **Easy Configuration**: Managed via simple environment variables in a `.env` file.
 - **Automated Maintenance**: The `main.sh` script handles system dependencies, repository updates, and virtual environment management.
 - **Lightweight**: Uses `uv` for fast and efficient Python environment handling.
@@ -42,16 +42,14 @@
 
 - **Extended Mode Support**: Adding compatibility for NXDN and P25 (Voice & Data).
 - **Expanded Data Logging**: Support for DMR, D-STAR, NXDN, and P25 digital data.
-- **Multi-Platform Notifications**: Support for Discord webhooks and Matrix bots.
 - **Filtering Options**: Filter notifications by specific TalkGroups or Callsigns.
 
 ## Prerequisites
 
 - **Linux OS**: A system running Pi-Star, WPSD, or a standard Debian-based distribution.
 - **Python 3.11+**: While the script manages environments, a base Python installation is required.
-- **Telegram Bot**:
-  - A Bot Token from [@BotFather](https://t.me/botfather).
-  - Your Telegram Chat ID (or Group ID).
+- **Apprise API**: Assemble any of the [206 supported services](https://appriseit.com/services) in real-time with ease. Generate your [Apprise URL](https://appriseit.com/url-builder).
+- **RadioID.net Token**: Registering your use to making requests and keeping a weekly local copy up to date.
 - **Log Access**: Read permissions for MMDVMHost log files (usually in `/var/log/pi-star/` or `/var/log/mmdvm/`).
 
 ### Dependencies
@@ -66,30 +64,56 @@ The following system packages are required for the bot and its environment manag
 
 The `main.sh` script will attempt to install these automatically if they are missing.
 
-Note: to install `uv` using `apt`, you may use the `deb.griffo.io` subscription repository:
-
-```bash
-curl -sS https://deb.griffo.io/EA0F721D231FDD3A0A17B9AC7808B4DD62C41256.asc | sudo gpg --dearmor --yes -o /etc/apt/trusted.gpg.d/deb.griffo.io.gpg
-echo "deb https://deb.griffo.io/apt $(lsb_release -sc 2>/dev/null) main" | sudo tee /etc/apt/sources.list.d/deb.griffo.io.list
-sudo apt update && sudo apt install uv
-```
-
 ## 🛠️ Installation & Configuration
 
 1. **Clone the repository**:
 
    ```bash
-   git clone https://github.com/HafiziRuslan/MMDVM-LastHeard.git
-   cd MMDVM-LastHeard
+   sudo git clone https://github.com/HafiziRuslan/MMDVM-LastHeard.git /opt/MMDVM-LastHeard
+   sudo chown -R $(id -un):$(id -gn) /opt/MMDVM-LastHeard
+   cd /opt/MMDVM-LastHeard
    ```
 
 2. **Setup environment variables**:
-   Copy the template and fill in your Telegram Bot token, Chat ID, and log paths.
+   Copy the template and fill in your Apprise URLs, and RadioID.net token.
 
    ```bash
    cp .env.sample .env
-   nano .env
+   editor .env
    ```
+
+## ⏰ AutoStart (Systemd Service)
+
+To run the bot automatically on system boot, it is recommended to use a systemd service.
+
+1. Adjust the WorkingDirectory and ExecStart parameters to match your installation path (if differ from /opt):
+
+    ```bash
+    editor mmdvm-lastheard.service
+    ```
+
+    ```properties
+    WorkingDirectory=/YourDir/MMDVM-LastHeard
+    ExecStart=/bin/bash /YourDir/MMDVM-LastHeard/main.sh
+    ```
+
+2. Copy the service file to the systemd directory:
+
+    ```bash
+    sudo ln -sf $(pwd)/mmdvm-lastheard.service /etc/systemd/system
+    ```
+
+3. Reload the systemd daemon:
+
+    ```bash
+    sudo systemctl daemon-reload
+    ```
+
+4. Enable the service to start on boot:
+
+    ```bash
+    sudo systemctl enable --now mmdvm-lastheard
+    ```
 
 ## 🚀 Usage
 
@@ -99,43 +123,12 @@ Run the main script with root privileges. This script automatically manages syst
 sudo ./main.sh
 ```
 
-## ⏰ AutoStart (Systemd Service)
-
-To run the bot automatically on system boot, it is recommended to use a systemd service.
-
-1. Adjust the WorkingDirectory and ExecStart parameters to match your installation path:
-
-  ```bash
-  nano mmdvm-lastheard.service
-  ```
-
-  ```properties
-  WorkingDirectory=/YourDir/MMDVM-LastHeard
-  ExecStart=/bin/bash /YourDir/MMDVM-LastHeard/main.sh
-  ```
-
-2. Copy the service file to the systemd directory:
-
-  ```bash
-  sudo ln -sf $(pwd)/mmdvm-lastheard.service /etc/systemd/system
-  ```
-
-3. Reload the systemd daemon:
-
-  ```bash
-  sudo systemctl daemon-reload
-  ```
-
-4. Enable the service to start on boot:
-
-  ```bash
-  sudo systemctl enable --now mmdvm-lastheard
-  ```
-
-## 🔄 Update
+### 🔄 Update
 
 Manual updates are **not required**. The `main.sh` script checks for and applies updates from the repository automatically upon execution.
 
-### Source
+---
+
+#### Source
 
 [iu2frl/pistar-lastheard-telegram](https://github.com/iu2frl/pistar-lastheard-telegram)
