@@ -1189,9 +1189,9 @@ class LogObserver:
 					if latest_log:
 						title = 'Logging'
 						if current_log_path:
-							msg = f'Log Changed\nOld Log: <s>{os.path.basename(current_log_path)}</s>\n<b>New Log</b>: {os.path.basename(latest_log)}'
+							msg = f'📝 Log Changed\nOld Log: <s>{os.path.basename(current_log_path)}</s>\n<b>New Log</b>: {os.path.basename(latest_log)}'
 						else:
-							msg = f'Monitoring\n<b>Log</b>: {os.path.basename(latest_log)}'
+							msg = f'🗒️ Monitoring\n<b>Log</b>: {os.path.basename(latest_log)}'
 						await self.apprise_api.queue_message(title, msg)
 					current_log_path = latest_log
 				if current_log_path:
@@ -1248,13 +1248,13 @@ async def main():
 		loop.add_signal_handler(sig, lambda: stop_event.set())
 	bot_task = asyncio.create_task(apprise_api.run(stop_event))
 	updater_task = asyncio.create_task(data_updater.run(stop_event))
-	await apprise_api.queue_message('Script', 'Started')
+	await apprise_api.queue_message('Script', '🟢 Started')
 	try:
 		await log_observer.run(stop_event)
 	except asyncio.CancelledError:
 		logging.info('Main loop cancelled.')
 	finally:
-		await apprise_api.queue_message('Script', 'Stopping')
+		await apprise_api.queue_message('Script', '🛑 Stopped')
 		if not stop_event.is_set():
 			stop_event.set()
 		await asyncio.gather(bot_task, updater_task, return_exceptions=True)
