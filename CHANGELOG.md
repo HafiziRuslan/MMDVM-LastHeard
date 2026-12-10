@@ -2,9 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta12] - (2026-12-10T08:12:37+08:00)
+## [beta12] - (2026-12-10T08:22:30+08:00)
 
-- 20 commit(s) contributed to the release.
+- 21 commit(s) contributed to the release.
 - 38 day(s) passed between releases.
 
 ### 🚀 Features in beta12
@@ -33,6 +33,10 @@ All notable changes to this project will be documented in this file.
 
 - [fbe8142](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/fbe8142640e08e28ca893dbcfb75af0a5abfeba5) docs(config): update apprise host template in env sample *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T04:08:45+08:00*
 - [9e4afd6](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/9e4afd646cac1dcde0e6448208f176519251445c) docs(readme): simplify systemd service startup instructions *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-11-28T23:25:46+08:00*
+
+### 🎨 Styling in beta12
+
+- [a1590ba](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/a1590bafd22933914465c489c24e469f56dac37c) style(main): add emojis to notification messages *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T08:22:30+08:00*
 
 ### 🧪 Testing in beta12
 
@@ -720,4 +724,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-12-10T08:13:54.878938159+08:00
+generated using git-cliff at 2026-12-10T08:23:48.968942744+08:00
