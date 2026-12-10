@@ -2,10 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-## [beta12] - (2026-12-10T07:32:33+08:00)
+## [beta12] - (2026-12-10T08:12:37+08:00)
 
-- 19 commit(s) contributed to the release.
-- 37 day(s) passed between releases.
+- 20 commit(s) contributed to the release.
+- 38 day(s) passed between releases.
 
 ### 🚀 Features in beta12
 
@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 
 ### 🐛 Bug Fixes in beta12
 
+- [9be6ea1](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/9be6ea10e22f7fa50de7504c1db38eb5357fc102) fix(message): correct message formatting order to preserve time and mode *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T08:12:37+08:00*
 - [668c8ac](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/668c8ac76398d09ed441e9d4605ff97892c53d8c) refactor(core): unify messaging data handling *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T07:02:49+08:00*
 - [daa912b](https://github.com/HafiziRuslan/MMDVM-LastHeard/commit/daa912ba83a3a921f03a2a6e83be161a828ae714) refactor(notification): remove unused apprise base notification configuration *by [@HafiziRuslan](https://github.com/HafiziRuslan) on 2026-12-10T03:49:02+08:00*
 
@@ -719,4 +720,4 @@ All notable changes to this project will be documented in this file.
 
 ---
 
-generated using git-cliff at 2026-12-10T07:33:38.962790421+08:00
+generated using git-cliff at 2026-12-10T08:13:54.878938159+08:00
