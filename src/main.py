@@ -1072,8 +1072,8 @@ class MMDVMLogLine:
 		display_mode = 'DVSwitch' if self.mode in ('DVS', 'DVSwitch') else self.mode
 
 		time = (self.timestamp.replace(tzinfo=dt.UTC) or dt.datetime.now()).astimezone().isoformat(timespec='milliseconds')
-		message += f'🕒 <b>Time</b>: {time}'
-		message = f'\n{mode_icon} <b>Mode</b>: {display_mode}'
+		message = f'🕒 <b>Time</b>: {time}'
+		message += f'\n{mode_icon} <b>Mode</b>: {display_mode}'
 		if self.mode == 'DMR' or self.mode == 'DMR-D':
 			message += f' (Slot {self.slot})'
 		if self.url:
